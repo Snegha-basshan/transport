@@ -1,0 +1,63 @@
+<web-app>
+    <servlet>
+        <servlet-name>RegisterServlet</servlet-name>
+        <servlet-class>com.studentbus.RegisterServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>RegisterServlet</servlet-name>
+        <url-pattern>/register</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>LoginServlet</servlet-name>
+        <servlet-class>com.studentbus.LoginServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>LoginServlet</servlet-name>
+        <url-pattern>/login</url-pattern>
+    </servlet-mapping>
+    <!-- Timetable Servlet -->
+    <servlet>
+        <servlet-name>TimetableServlet</servlet-name>
+        <servlet-class>com.studentbus.TimetableServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>TimetableServlet</servlet-name>
+        <url-pattern>/submitTimetable</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+    <servlet-name>BusScheduleServlet</servlet-name>
+    <servlet-class>com.studentbus.BusScheduleServlet</servlet-class>
+</servlet>
+<servlet-mapping>
+    <servlet-name>BusScheduleServlet</servlet-name>
+    <url-pattern>/busSchedule</url-pattern>
+</servlet-mapping>
+<!-- Peer Connection Servlet -->
+    <servlet>
+        <servlet-name>PeerServlet</servlet-name>
+        <servlet-class>com.studentbus.PeerServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>PeerServlet</servlet-name>
+        <url-pattern>/findPeers</url-pattern>
+    </servlet-mapping>
+    
+    <!-- Feedback Servlet -->
+    <servlet>
+        <servlet-name>FeedbackServlet</servlet-name>
+        <servlet-class>com.studentbus.FeedbackServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>FeedbackServlet</servlet-name>
+        <url-pattern>/submitFeedback</url-pattern>
+    </servlet-mapping>
+
+<welcome-file-list>
+    <welcome-file>index.html</welcome-file>
+</welcome-file-list>
+
+
+</web-app>
+

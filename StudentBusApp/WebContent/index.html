@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Student Bus Schedule Management</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.3/dist/leaflet.css" />
+  <link rel="java" href="BusScheduleservlet.java"/>
+  <script src="https://unpkg.com/leaflet@1.9.3/dist/leaflet.js"></script>
+  <style>
+    #map {
+      height: 400px;
+      width: 100%;
+      display: none;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Student Bus Schedule Management</h1>
+
+  <nav id="navigation" style="display: none;">
+    <button onclick="showSection('register')">Register</button>
+    <button onclick="showSection('login')">Login</button>
+    <button onclick="showSection('timetable')">Timetable</button>
+    <button onclick="showSection('busSchedule')">Bus Schedule</button>
+    <button onclick="showSection('peerConnection')">Peer Connection</button>
+    <button onclick="showSection('feedback')">Feedback</button>
+  </nav>
+
+  <!-- Register -->
+  <section id="register">
+    <h2>Register</h2>
+    <input type="text" id="regName" placeholder="Full Name" required>
+    <input type="text" id="regNumber" placeholder="Registration Number" required>
+    <input type="email" id="regEmail" placeholder="Email" required>
+    <input type="password" id="regPassword" placeholder="Password" required>
+    <button onclick="register()">Register</button>
+    <p>
+      already have an account? 
+      <a href="#" onclick="showSection('login')">Login</a>
+    </p>
+
+  </section>
+
+  <!-- Login -->
+  <section id="login" style="display: none;">
+    <h2>Login</h2>
+    <input type="text" id="loginRegNumber" placeholder="Registration Number" required>
+    <input type="password" id="loginPassword" placeholder="Password" required>
+    <button onclick="login()">Login</button>
+  </section>
+
+  <!-- Timetable -->
+  <section id="timetable" style="display: none;">
+    <h2>Enter Weekly Timetable</h2>
+    <!-- Daily timetable fields -->
+    <div>
+      <label>Monday: <input type="time" id="monStart"> to <input type="time" id="monEnd"> <input type="text" id="monFrom" placeholder="From"> <input type="text" id="monTo" placeholder="To"></label><br>
+      <label>Tuesday: <input type="time" id="tueStart"> to <input type="time" id="tueEnd"> <input type="text" id="tueFrom" placeholder="From"> <input type="text" id="tueTo" placeholder="To"></label><br>
+      <label>Wednesday: <input type="time" id="wedStart"> to <input type="time" id="wedEnd"> <input type="text" id="wedFrom" placeholder="From"> <input type="text" id="wedTo" placeholder="To"></label><br>
+      <label>Thursday: <input type="time" id="thuStart"> to <input type="time" id="thuEnd"> <input type="text" id="thuFrom" placeholder="From"> <input type="text" id="thuTo" placeholder="To"></label><br>
+      <label>Friday: <input type="time" id="friStart"> to <input type="time" id="friEnd"> <input type="text" id="friFrom" placeholder="From"> <input type="text" id="friTo" placeholder="To"></label><br>
+    </div>
+    <button onclick="submitTimetable()">Submit Timetable</button>
+  </section>
+
+  <!-- Bus Schedule -->
+  <section id="busSchedule" style="display: none;">
+    <h2>Bus Schedule</h2>
+    <table border="1">
+      <thead>
+        <tr>
+          <th>Bus Number</th>
+          <th>Bus Name</th>
+          <th>Starting Point</th>
+          <th>Destination</th>
+          <th>Departure Time</th>
+        </tr>
+      </thead>
+      <tbody id="busTableBody"></tbody>
+    </table>
+
+    <h3>Enter Intermediate Return Time</h3>
+    <input type="time" id="intermediateTime">
+    <button onclick="findIntermediateBus()">Find Buses</button>
+    <ul id="intermediateBusList"></ul>
+
+    <h3>Route Map</h3>
+    <div id="map"></div>
+  </section>
+
+  <!-- Peer Connection -->
+  <section id="peerConnection" style="display: none;">
+    <h2>Find Peers</h2>
+    <input type="text" id="peerDestination" placeholder="Enter Destination">
+    <input type="time" id="peerTime" placeholder="Enter Time">
+    <button onclick="findPeers()">Find Peers</button>
+    <ul id="peerList"></ul>
+  </section>
+
+  <!-- Feedback -->
+  <section id="feedback" style="display: none;">
+    <h2>Feedback</h2>
+    <textarea id="feedbackText" placeholder="Enter your feedback..."></textarea>
+    <button onclick="submitFeedback()">Submit Feedback</button>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>
